@@ -1,101 +1,114 @@
 # QMaster
 
-QMaster is a queue management application built with the Next.js App Router. Authenticated users can create and manage queues, while guests can open a public queue link, join the line, track their position, and leave the queue without creating an account.
+QMaster is a queue management web application for service operators and walk-in guests. Authenticated users create and manage queues, while guests can join a queue through a public link without creating an account.
 
-This wiki was produced from the archived `app`, `components`, `hooks`, and `lib` directories. It documents what is **implemented in the uploaded source**, and explicitly marks anything that is **inferred** because migrations, package metadata, and deployment files were not included.
+This wiki provides technical documentation for maintainers and contributors, covering system design, backend contracts, and key operational aspects of deployment, maintenance, and future development.
 
-## What QMaster does
+## Product summary
 
-- Lets authenticated users create queues with configurable behavior.
-- Provides a protected dashboard for queue monitoring and queue operations.
-- Exposes public guest-facing queue pages at `/queue/[id]`.
-- Uses Supabase Auth for email/password and Google sign-in.
-- Uses Supabase tables, RPC functions, and realtime subscriptions to keep queue state live for both staff and guests.
-- Supports theming with `next-themes` and a component layer based on shadcn/Radix primitives.
+QMaster supports two primary actors:
 
-## Verified technology stack
+- **Queue owners/operators**: authenticated users who create queues, open or close them, manage guests, and review queue health in the dashboard.
+- **Guests**: unauthenticated users who open a public queue link, enter their information, and track their position in real time.
 
-The following stack is directly visible from the source:
+## Core capabilities
+
+### Owner-facing capabilities
+
+- account registration and sign-in with email/password
+- Google OAuth sign-in
+- queue creation with configurable type and service mode
+- queue listing and quick open/close controls
+- live operator console for a single queue
+- queue guest management:
+  - call next guest
+  - mark served
+  - mark no-show
+  - remove from queue
+  - clear queue
+- account settings:
+  - update display name
+  - change password for email-based accounts
+  - sign out
+
+### Guest-facing capabilities
+
+- join a public queue page without authentication
+- provide name and optional phone number
+- optionally provide notes when the queue allows it
+- see live queue length and estimated wait
+- receive live status changes for their entry
+- leave the queue voluntarily
+
+## Technology stack
+
+QMaster is built with the following technologies:
 
 - **Next.js App Router**
-- **React + TypeScript**
-- **Supabase** via `@supabase/ssr` and `@supabase/supabase-js`
+- **React**
+- **TypeScript**
 - **Tailwind CSS**
-- **shadcn/ui** style component layer
-- **Radix UI** primitives
-- **Lucide React** icons
-- **next-themes** for dark/light/system theme switching
-- **Embla Carousel** for the landing-page testimonials
+- **shadcn/ui**
+- **Supabase**
+  - authentication
+  - database
+  - realtime subscriptions
+  - RPC/stored procedures
+- **next-themes** for light/dark mode
+- **lucide-react** for iconography
 
-## Functional scope covered by the archive
+## Functional model
 
-### Public routes
-- `/` — marketing / landing page
-- `/auth/login`
-- `/auth/sign-up`
-- `/auth/forgot-password`
-- `/auth/update-password`
-- `/auth/error`
-- `/auth/callback`
-- `/auth/confirm`
-- `/queue/[id]` — guest queue page
+At a high level, the application revolves around two domain objects:
 
-### Protected routes
-- `/dashboard`
-- `/dashboard/queues`
-- `/dashboard/queues/create`
-- `/dashboard/queues/[id]`
-- `/dashboard/settings`
+- **Queue**
+  - owned by an authenticated operator
+  - configurable by type, opening hours, capacity, and guest-entry settings
+- **Queue entry**
+  - represents one guest inside a queue
+  - tracks position and lifecycle status such as waiting, called, served, no-show, or left
 
-### Mentioned in navigation but not present in the archive
-- `/dashboard/scheduled`
-- `/dashboard/guests`
+## Queue types
 
-These routes are referenced in the sidebar, but their implementations are not included in the uploaded files.
+The UI recognizes three queue types:
 
-## High-level product model
+- **temporary**
+- **permanent**
+- **scheduled**
 
-QMaster revolves around two core concepts:
+From the current behavior:
 
-1. **Queues**  
-   Created by authenticated owners. A queue carries settings such as type, service mode, opening hours, capacity, and behavior flags.
+- permanent queues are treated as always open in several UI contexts
+- temporary and scheduled queues display operating hours
+- actual enforcement of opening/closing behavior depends on queue flags and backend procedures
 
-2. **Queue entries**  
-   Guests join a queue, receive a position, and move through statuses such as `waiting`, `called`, `served`, `no_show`, or `left`.
+## Service modes
+
+Queue creation supports three service modes:
+
+- **walkin**
+- **reservation**
+- **hybrid**
+
+These values are persisted as queue metadata. They are useful for future extension and reporting, although the guest join screen currently behaves as a generic queue join flow rather than a reservation-slot picker.
 
 ## Wiki map
 
-- [Getting Started](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Getting-Started)
-- [Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Architecture)
-- [Routing and User Flows](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Routing-and-User-Flows)
-- [Authentication](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Authentication)
-- [Supabase Data Model](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Supabase-Data-Model)
-- [Queue Lifecycle and Realtime](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Queue-Lifecycle-and-Realtime)
-- [UI Components and Styling](https://github.com/ProgIngRITEH/QMaster/wiki/Home/UI-Components-and-Styling)
-- [Settings and Account Management](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Settings-and-Account-Management)
-- [Known Gaps and Recommendations](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Gaps-and-Recommendations)
+- [[[Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Architecture)]] - explains rendering, routing, realtime, and application layers.
+- [[[Routes-and-User-Journeys](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Routes-and-User-Journeys)]] - describes route behavior and end-to-end user flows.
+- [[[Authentication-and-Session-Management](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Authentication-and-Session-Management)]] - documents login, signup, callbacks, and session handling.
+- [[[Database-and-Backend-Contracts](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Database-and-Backend-Contracts)]] - describes the expected schema, fields, and stored procedures.
+- [[[Queue-Lifecycle-and-Realtime-Behavior](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Queue-Lifecycle-and-Realtime-Behavior)]] - documents the queue state machine and live updates.
+- [[[Dashboard-and-Admin-Console](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Dashboard-and-Admin-Console)]] - explains the owner dashboard, queue list, detail page, and settings.
+- [[[Deployment-and-Configuration](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Deployment-and-Configuration)]] - covers environment variables, Supabase setup, and rollout guidance.
+- [[[Known-Limitations-and-Implementation-Notes](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Limitations-and-Implementation-Notes)]] - captures important implementation caveats for maintainers.
+- [[[Project-Organization](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Project-Organization)]] – WBS and PERT project planning
 
-## Repository areas covered
+## Audience
 
-```text
-app/
-  auth/
-  dashboard/
-  queue/
-components/
-  ui/
-hooks/
-lib/
-  supabase/
-```
+This documentation is written for:
 
-## Important caveats
-
-Because the archive does **not** include database migrations, `package.json`, or deployment config, the following wiki sections contain reasoned reconstruction:
-
-- Supabase table definitions
-- RPC contract expectations
-- local setup commands and scripts
-- deployment notes beyond what is implied in the code
-
-Where that happens, the page says so explicitly.
+- developers onboarding to the project
+- maintainers operating the application in production
+- contributors extending queue logic, auth flows, or realtime behavior
+- reviewers preparing the repository for release, handoff, or academic evaluation
