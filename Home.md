@@ -94,14 +94,14 @@ These values are persisted as queue metadata. They are useful for future extensi
 
 ## Wiki map
 
-- [[[Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Architecture)]] - explains rendering, routing, realtime, and application layers.
-- [[[Routes-and-User-Journeys](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Routes-and-User-Journeys)]] - describes route behavior and end-to-end user flows.
-- [[[Authentication-and-Session-Management](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Authentication-and-Session-Management)]] - documents login, signup, callbacks, and session handling.
-- [[[Database-and-Backend-Contracts](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Database-and-Backend-Contracts)]] - describes the expected schema, fields, and stored procedures.
-- [[[Queue-Lifecycle-and-Realtime-Behavior](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Queue-Lifecycle-and-Realtime-Behavior)]] - documents the queue state machine and live updates.
-- [[[Dashboard-and-Admin-Console](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Dashboard-and-Admin-Console)]] - explains the owner dashboard, queue list, detail page, and settings.
-- [[[Deployment-and-Configuration](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Deployment-and-Configuration)]] - covers environment variables, Supabase setup, and rollout guidance.
-- [[[Known-Limitations-and-Implementation-Notes](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Limitations-and-Implementation-Notes)]] - captures important implementation caveats for maintainers.
+- [Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Architecture) - explains rendering, routing, realtime, and application layers.
+- [Routes-and-User-Journeys](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Routes-and-User-Journeys) - describes route behavior and end-to-end user flows.
+- [Authentication-and-Session-Management](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Authentication-and-Session-Management) - documents login, signup, callbacks, and session handling.
+- [Database-and-Backend-Contracts](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Database-and-Backend-Contracts) - describes the expected schema, fields, and stored procedures.
+- [Queue-Lifecycle-and-Realtime-Behavior](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Queue-Lifecycle-and-Realtime-Behavior) - documents the queue state machine and live updates.
+- [Dashboard-and-Admin-Console](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Dashboard-and-Admin-Console) - explains the owner dashboard, queue list, detail page, and settings.
+- [Deployment-and-Configuration](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Deployment-and-Configuration) - covers environment variables, Supabase setup, and rollout guidance.
+- [Known-Limitations-and-Implementation-Notes](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Limitations-and-Implementation-Notes)]] - captures important implementation caveats for maintainers.
 - [Project-Organization](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Project-Organization) – WBS and PERT project planning
 
 ## Audience
