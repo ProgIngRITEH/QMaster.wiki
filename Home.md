@@ -65,15 +65,15 @@ QMaster revolves around two core concepts:
 
 ## Wiki map
 
-- [[Getting Started](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Getting-Started)](Getting-Started)
-- [[Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Architecture)](Architecture)
-- [[Routing and User Flows](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Routing-and-User-Flows)](Routing-and-User-Flows)
-- [[Authentication](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Authentication)](Authentication)
-- [[Supabase Data Model](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Supabase-Data-Model)](Supabase-Data-Model)
-- [[Queue Lifecycle and Realtime](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Queue-Lifecycle-and-Realtime)](Queue-Lifecycle-and-Realtime)
-- [[UI Components and Styling](https://github.com/ProgIngRITEH/QMaster/wiki/Home/UI-Components-and-Styling)](UI-Components-and-Styling)
-- [[Settings and Account Management](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Settings-and-Account-Management)](Settings-and-Account-Management)
-- [[Known Gaps and Recommendations](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Gaps-and-Recommendations)](Known-Gaps-and-Recommendations)
+- [Getting Started](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Getting-Started)
+- [Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Architecture)
+- [Routing and User Flows](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Routing-and-User-Flows)
+- [Authentication](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Authentication)
+- [Supabase Data Model](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Supabase-Data-Model)
+- [Queue Lifecycle and Realtime](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Queue-Lifecycle-and-Realtime)
+- [UI Components and Styling](https://github.com/ProgIngRITEH/QMaster/wiki/Home/UI-Components-and-Styling)
+- [Settings and Account Management](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Settings-and-Account-Management)
+- [Known Gaps and Recommendations](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Gaps-and-Recommendations)
 
 ## Repository areas covered
 
