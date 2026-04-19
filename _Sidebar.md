@@ -1,6 +1,6 @@
 # QMaster Wiki
 
-- [Home](https://github.com/ProgIngRITEH/QMaster/wiki/_Sidebar/Home)
+- [Home](https://github.com/ProgIngRITEH/QMaster/wiki/Home)
 - [Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/_Sidebar/Architecture)
 - [Routes-and-User-Journeys](https://github.com/ProgIngRITEH/QMaster/wiki/_Sidebar/Routes-and-User-Journeys)
 - [Authentication-and-Session-Management](https://github.com/ProgIngRITEH/QMaster/wiki/_Sidebar/Authentication-and-Session-Management)
