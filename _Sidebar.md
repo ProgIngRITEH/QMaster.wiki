@@ -8,5 +8,4 @@
 - [Queue-Lifecycle-and-Realtime-Behavior](https://github.com/ProgIngRITEH/QMaster/wiki/Queue-Lifecycle-and-Realtime-Behavior)
 - [Dashboard-and-Admin-Console](https://github.com/ProgIngRITEH/QMaster/wiki/Dashboard-and-Admin-Console)
 - [Deployment-and-Configuration](https://github.com/ProgIngRITEH/QMaster/wiki/Deployment-and-Configuration)
-- [Known-Limitations-and-Implementation-Notes](https://github.com/ProgIngRITEH/QMaster/wiki/Known-Limitations-and-Implementation-Notes)
 - [Project Organization](https://github.com/ProgIngRITEH/QMaster/wiki/Project%20Organization)
