@@ -1,6 +1,6 @@
 # QMaster Wiki
 
-- [[Home](https://github.com/ProgIngRITEH/QMaster/wiki/Home)](Home)
+- [Home](https://github.com/ProgIngRITEH/QMaster/wiki/Home)
 - [[Getting Started](https://github.com/ProgIngRITEH/QMaster/wiki/Getting-Started)](Getting-Started)
 - [[Architecture](https://github.com/ProgIngRITEH/QMaster/wiki/Architecture)](Architecture)
 - [[Routing and User Flows](https://github.com/ProgIngRITEH/QMaster/wiki/Routing-and-User-Flows)](Routing-and-User-Flows)
