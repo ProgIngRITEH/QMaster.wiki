@@ -102,7 +102,7 @@ These values are persisted as queue metadata. They are useful for future extensi
 - [[[Dashboard-and-Admin-Console](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Dashboard-and-Admin-Console)]] - explains the owner dashboard, queue list, detail page, and settings.
 - [[[Deployment-and-Configuration](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Deployment-and-Configuration)]] - covers environment variables, Supabase setup, and rollout guidance.
 - [[[Known-Limitations-and-Implementation-Notes](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Known-Limitations-and-Implementation-Notes)]] - captures important implementation caveats for maintainers.
-- [[[Project-Organization](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Project-Organization)]] – WBS and PERT project planning
+- [Project-Organization](https://github.com/ProgIngRITEH/QMaster/wiki/Home/Project-Organization) – WBS and PERT project planning
 
 ## Audience
 
